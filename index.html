@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ampul Yak, Söndür</title>
+<meta name="claude:search" content="İkilik (binary) sayı sistemini sekiz lambayı yakıp söndürerek öğreten etkileşimli bir sınıf uygulaması. Öğrenci 128'den 1'e kadar değerli lambalara tıklar, yanan lambaların toplamı onluk sayıyı ve harf karşılığını (ASCII) oluşturur. Keşfet, onluktan ikiliğe, ikilikten onluğa ve sayma bölümleri ile bit, byte ve 256 değer üzerine hap bilgiler vardır. Koyu, devre kartı desenli teknolojik bir görünümü vardır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#050d22;--panel:rgba(12,30,68,.78);--panel2:rgba(8,22,52,.9);--line:#1d3a72;--ink:#eaf2ff;--soft:#9db2d8;
+--blue:#1155cc;--cyan:#38d2ff;--on:#ffd84a;--onEdge:#f2a900;--off:#16284d;--offEdge:#3a5487;--ok:#5fe3a1;--no:#ff8f8a;
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:16px/1.55 Sora,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip;
+background:radial-gradient(1200px 500px at 15% -10%,rgba(17,85,204,.45),transparent 60%),radial-gradient(900px 500px at 100% 30%,rgba(56,210,255,.12),transparent 60%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%2338d2ff' stroke-opacity='.10' stroke-width='1.5'%3E%3Cpath d='M0 45h45l20 20h55l20-20h40M45 180v-45l20-20h45M135 0v35l-20 20M0 135h25l20 20v25M150 180v-30l15-15h15'/%3E%3C/g%3E%3Cg fill='%2338d2ff' fill-opacity='.16'%3E%3Ccircle cx='45' cy='45' r='3.5'/%3E%3Ccircle cx='120' cy='65' r='3.5'/%3E%3Ccircle cx='110' cy='115' r='3.5'/%3E%3Ccircle cx='25' cy='135' r='3.5'/%3E%3Ccircle cx='150' cy='150' r='3.5'/%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding-top:26px;padding-bottom:18px}
+h1{margin:0;font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+h1 b{color:var(--on);text-shadow:0 0 24px rgba(255,216,74,.55)}
+header p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.tag{font-size:14px;color:var(--soft);text-align:end}
+.tag strong{display:block;color:var(--ink);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,13,34,.85);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;min-height:44px;display:flex;align-items:center;border:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:var(--blue);color:#fff;border-color:#3f7de6;box-shadow:0 0 18px rgba(17,85,204,.6)}
+main .wrap{padding-top:22px;padding-bottom:26px}
+.lead{margin:0 0 14px;font-size:18px;font-weight:700;max-width:70ch}
+.panel{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 16px}
+.btn{border:0;background:var(--blue);color:#fff;font-weight:700;padding:10px 20px;border-radius:12px;min-height:44px;box-shadow:0 0 0 1px #3f7de6 inset}
+.btn:hover{background:#1a63e0}
+.btn.alt{background:transparent;color:var(--cyan);box-shadow:inset 0 0 0 1.5px rgba(56,210,255,.6)}
+.btn.alt:hover{background:rgba(56,210,255,.1)}
+.chips{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.chips button{border:0;background:transparent;padding:8px 14px;min-height:44px;font-weight:700;color:var(--soft)}
+.chips button[aria-pressed=true]{background:rgba(56,210,255,.16);color:var(--cyan)}
+.target{font-size:clamp(18px,2.6vw,24px);font-weight:700}
+.target span{font:800 clamp(40px,7vw,66px)/1 var(--mono);color:var(--cyan);text-shadow:0 0 22px rgba(56,210,255,.5);vertical-align:middle;margin-left:8px}
+.fb{font-weight:700;font-size:18px;min-height:1.6em;flex-basis:100%;margin:0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.score{color:var(--soft);font-weight:700;font-family:var(--mono)}
+input[type=number]{font:800 24px var(--mono);width:6.5ch;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);min-height:48px}
+input[type=range]{width:170px;accent-color:var(--cyan)}
+label{font-weight:700}
+.stage{position:relative;background:linear-gradient(180deg,rgba(14,36,80,.85),rgba(7,20,48,.92));border:1px solid var(--line);border-radius:22px;padding:clamp(12px,2.4vw,26px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.lamps{display:grid;gap:clamp(2px,1vw,14px);grid-template-columns:repeat(8,minmax(0,1fr));background:linear-gradient(90deg,transparent,rgba(56,210,255,.35),transparent) center 58%/92% 2px no-repeat}
+.lamp{position:relative;border:0;background:transparent;padding:4px 0 8px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lamp:disabled{cursor:default}
+.pw{font:700 clamp(11px,1.6vw,15px)/1.2 var(--mono);color:var(--cyan);opacity:.85}
+.pw sup{font-size:.75em}
+.pv{font:800 clamp(14px,2.4vw,24px)/1.2 var(--mono);color:var(--soft)}
+.lamp svg{width:100%;max-width:88px;height:auto;overflow:visible;transition:filter .25s}
+.glass{fill:var(--off);stroke:var(--offEdge);stroke-width:2.5;transition:fill .25s,stroke .25s}
+.fil{fill:none;stroke:var(--offEdge);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cap{fill:#5e6f92}
+.lamp.on .glass{fill:var(--on);stroke:var(--onEdge)}
+.lamp.on .fil{stroke:#b36b00}
+.lamp.on svg{filter:drop-shadow(0 0 16px rgba(255,200,0,.9)) drop-shadow(0 0 40px rgba(255,200,0,.35))}
+.lamp.on .pv{color:var(--on)}
+.bit{font:800 clamp(24px,4.6vw,48px)/1 var(--mono);color:#4a618f}
+.lamp.on .bit{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
+.lamp:hover:not(:disabled) .glass{stroke:var(--cyan)}
+.lamp.flip svg{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.12)}}
+.read{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:10px;margin-top:16px}
+.read div{background:rgba(3,10,28,.7);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.read b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.read output{display:block;font:800 clamp(20px,3vw,30px)/1.25 var(--mono);overflow-wrap:anywhere}
+.read .big output{font-size:clamp(34px,5.4vw,56px);color:var(--cyan);text-shadow:0 0 20px rgba(56,210,255,.45)}
+.read .chr output{font-size:clamp(34px,5.4vw,56px);color:var(--on)}
+.d1{color:var(--on)}.gap{display:inline-block;width:.45em}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.read .expr{grid-column:1/-1}}
+.hint{color:var(--soft);font-size:14px;margin:14px 0 0}
+kbd{font:700 13px var(--mono);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--panel2)}
+[hidden]{display:none!important}
+.pill{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(5,13,34,0),rgba(17,85,204,.10))}
+.pill .wrap{padding-top:30px;padding-bottom:40px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px}
+.pill .sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.card .k{display:block;font:800 clamp(26px,3.4vw,34px)/1.1 var(--mono);color:var(--cyan);margin-bottom:6px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:0;color:#cfdcf5;font-size:15.5px}
+.pow{display:grid;gap:6px;margin-top:22px}
+.pow div{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;gap:10px;font:700 14px var(--mono)}
+.pow i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--onEdge),var(--on));box-shadow:0 0 12px rgba(255,216,74,.35)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{padding-top:14px;padding-bottom:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Ampul Yak, <b>Söndür</b></h1><p>8 lamba, 8 bit, 1 byte: sayıları bilgisayarın diliyle yaz.</p></div>
+  <div class="tag"><strong>İSTEK Okulları</strong>Bilişim Teknolojileri</div>
+</div></header>
+<nav aria-label="Bölümler"><div class="wrap">
+  <a href="#kesfet" data-m="kesfet">Keşfet</a>
+  <a href="#gorev" data-m="gorev">Onluktan ikiliğe</a>
+  <a href="#oku" data-m="oku">İkilikten onluğa</a>
+  <a href="#say" data-m="say">Say</a>
+  <a href="#hap-bilgi">Hap bilgi</a>
+</div></nav>
+
+<main><div class="wrap">
+  <p class="lead" id="lead"></p>
+
+  <section id="p-kesfet">
+    <div class="panel">
+      <button class="btn alt" id="allOn">Hepsini yak</button>
+      <button class="btn alt" id="allOff">Hepsini söndür</button>
+      <button class="btn alt" id="shl">× 2 (sola kaydır)</button>
+      <button class="btn alt" id="shr">÷ 2 (sağa kaydır)</button>
+      <p class="fb" id="kFb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="p-gorev" hidden>
+    <div class="panel">
+      <div class="target">Bu sayıyı lambalarla yaz:<span id="tgt">13</span></div>
+      <button class="btn" id="gCheck">Kontrol et</button>
+      <button class="btn alt" id="gHint">İpucu</button>
+      <button class="btn alt" id="gNew">Yeni sayı</button>
+      <div class="chips" role="group" aria-label="Zorluk" data-for="g">
+        <button data-lv="kolay">Kolay</button><button data-lv="orta">Orta</button><button data-lv="zor">Zor</button>
+      </div>
+      <span class="score" id="gScore">Doğru: 0 / 0</span>
+      <p class="fb" id="gFb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="p-oku" hidden>
+    <div class="panel">
+      <label for="rIn">Yanan lambalar hangi sayı?</label>
+      <input type="number" id="rIn" min="0" max="255" inputmode="numeric">
+      <button class="btn" id="rCheck">Kontrol et</button>
+      <button class="btn alt" id="rNew">Yeni lambalar</button>
+      <div class="chips" role="group" aria-label="Zorluk" data-for="r">
+        <button data-lv="kolay">Kolay</button><button data-lv="orta">Orta</button><button data-lv="zor">Zor</button>
+      </div>
+      <span class="score" id="rScore">Doğru: 0 / 0</span>
+      <p class="fb" id="rFb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="p-say" hidden>
+    <div class="panel">
+      <button class="btn" id="sPlay">Saymaya başla</button>
+      <button class="btn alt" id="sPrev" aria-label="Bir geri">−1</button>
+      <button class="btn alt" id="sNext" aria-label="Bir ileri">+1</button>
+      <button class="btn alt" id="sZero">Sıfırla</button>
+      <label for="sSpd">Hız</label>
+      <input type="range" id="sSpd" min="1" max="5" value="3">
+      <p class="fb" id="sFb" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Lambalar">
+    <div class="lamps" id="lamps"></div>
+    <div class="read">
+      <div><b>İkilik (8 bit)</b><output id="bin">0000 0000</output></div>
+      <div class="expr"><b>Hesap</b><output id="expr">0</output></div>
+      <div class="big"><b>Onluk</b><output id="dec">0</output></div>
+      <div class="chr"><b>Harf (ASCII)</b><output id="chr">–</output></div>
+    </div>
+  </section>
+
+  <p class="hint">Klavye: <kbd>1</kbd>–<kbd>8</kbd> soldan sağa lambaları yakar/söndürür, <kbd>Enter</kbd> kontrol eder, <kbd>Boşluk</kbd> saymayı başlatır/durdurur.</p>
+</div></main>
+
+<section class="pill" id="hap-bilgi" aria-label="Hap bilgi"><div class="wrap">
+  <h2>Hap bilgi</h2>
+  <p class="sub">Lambalarla neden böyle sayıyoruz? Altı kısa bilgide.</p>
+  <div class="cards">
+    <div class="card"><span class="k">0 / 1</span><h3>Neden ikilik sistem?</h3><p>Bilgisayarın içindeki milyarlarca transistör küçük birer anahtardır: elektrik ya geçer (1) ya geçmez (0). İki durum olduğu için iki rakam yeter.</p></div>
+    <div class="card"><span class="k">× 2</span><h3>Neden 1, 2, 4 … 128?</h3><p>Onluk sistemde her basamak sağındakinin 10 katıdır (1, 10, 100). İkilik sistemde 2 katıdır: 2⁰&nbsp;=&nbsp;1, 2¹&nbsp;=&nbsp;2, 2²&nbsp;=&nbsp;4 … 2⁷&nbsp;=&nbsp;128.</p></div>
+    <div class="card"><span class="k">1 bit</span><h3>Bit nedir?</h3><p>Tek bir lamba, yani tek bir 0 ya da 1. Bilgisayardaki en küçük bilgi birimidir. Adı “binary digit” (ikilik rakam) sözünden gelir.</p></div>
+    <div class="card"><span class="k">8 bit</span><h3>Byte nedir?</h3><p>Yan yana 8 bit 1 byte eder. Dosya boyutları ve bellek byte ile ölçülür: KB, MB, GB.</p></div>
+    <div class="card"><span class="k">2⁸ = 256</span><h3>Neden 256 değer?</h3><p>Her lamba 2 durumlu: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. En küçüğü 00000000&nbsp;=&nbsp;0, en büyüğü 11111111&nbsp;=&nbsp;255. Bu yüzden 0’dan 255’e kadar sayılır.</p></div>
+    <div class="card"><span class="k">A = 65</span><h3>Harfler de sayıdır</h3><p>Klavyedeki her harf bilgisayarda bir sayıyla, yani bir byte ile saklanır (ASCII). A&nbsp;=&nbsp;65&nbsp;=&nbsp;01000001, a&nbsp;=&nbsp;97&nbsp;=&nbsp;01100001.</p></div>
+  </div>
+  <div class="pow" id="pow" aria-label="Basamak değerleri"></div>
+</div></section>
+<footer><div class="wrap">İSTEK Okulları · Bilişim Teknolojileri · Hazırlık · Programlama temelleri: ikilik sistem, bit ve byte</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=8,MAX=255,MODES=['kesfet','gorev','oku','say'],SUP='⁰¹²³⁴⁵⁶⁷';
+const LV={kolay:[1,15],orta:[16,127],zor:[128,255]};
+const LEADS={
+  kesfet:'Bir lambaya tıkla. Yanan lambaların değerleri toplanır, sonuç onluk sayıdır.',
+  gorev:'Onluk sayıyı ikiliğe çevir: doğru lambaları yak, sonra kontrol et.',
+  oku:'İkilik sayıyı onluğa çevir: yanan lambaların değerlerini topla ve sonucu yaz.',
+  say:'Lambalar 0’dan 255’e birer birer sayar. En sağdaki lamba her adımda değişir. Soldakiler ne zaman yanıyor?'
+};
+let S={mode:'kesfet',bits:Array(N).fill(0),lv:{g:'kolay',r:'kolay'},target:0,solved:false,answered:false,g:{ok:0,all:0},r:{ok:0,all:0},count:0,speed:3};
+let timer=null;
+
+const bulb=`<svg viewBox="0 0 60 92" aria-hidden="true"><path class="glass" d="M30 4a24 24 0 0 0-14.6 43c3.1 2.4 5.1 6 5.1 9.8V62h19v-5.2c0-3.8 2-7.4 5.1-9.8A24 24 0 0 0 30 4z"/><path class="fil" d="M24 61V45l3-7 3 6 3-6 3 7v16"/><rect class="cap" x="19.5" y="64" width="21" height="5" rx="2"/><rect class="cap" x="20.5" y="71" width="19" height="5" rx="2"/><rect class="cap" x="23" y="78" width="14" height="6" rx="3"/></svg>`;
+const pv=i=>2**(N-1-i);
+const val=()=>S.bits.reduce((a,b,i)=>a+b*pv(i),0);
+const toBits=v=>Array.from({length:N},(_,i)=>(v>>(N-1-i))&1);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const parts=()=>S.bits.map((b,i)=>b?pv(i):null).filter(x=>x!==null);
+const changedIdx=old=>S.bits.map((b,i)=>b!==old[i]?i:-1).filter(i=>i>=0);
+
+function build(){
+  $('lamps').innerHTML=S.bits.map((b,i)=>`<button class="lamp" data-i="${i}"><span class="pw">2<sup>${N-1-i}</sup></span><span class="pv">${pv(i)}</span>${bulb}<span class="bit">0</span></button>`).join('');
+  $('pow').innerHTML=Array.from({length:N},(_,k)=>{const e=N-1-k,v=2**e;return `<div><span>2${SUP[e]} = ${v}</span><i style="width:${Math.max(1.5,v/128*100)}%"></i></div>`}).join('');
+}
+
+function render(changed){
+  const lock=S.mode==='oku';
+  document.querySelectorAll('.lamp').forEach((el,i)=>{
+    const on=!!S.bits[i];
+    el.classList.toggle('on',on);
+    el.querySelector('.bit').textContent=on?1:0;
+    el.disabled=lock;
+    el.setAttribute('aria-pressed',on);
+    el.setAttribute('aria-label',`${pv(i)} değerli lamba, ${on?'yanık':'sönük'}`);
+    if(changed&&changed.includes(i)){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}
+  });
+  const v=val(),p=parts();
+  $('bin').innerHTML=S.bits.map((b,i)=>(i===4?'<span class="gap"></span>':'')+(b?'<span class="d1">1</span>':'0')).join('');
+  const hideAll=S.mode==='oku'&&!S.answered, hideDec=hideAll||(S.mode==='gorev'&&!S.solved);
+  $('expr').textContent=hideAll?'?':(p.length?p.join(' + '):'0 (hiç lamba yanmıyor)');
+  $('dec').textContent=hideDec?'?':v;
+  $('chr').textContent=hideDec?'?':(v>=33&&v<=126?String.fromCharCode(v):(v===32?'boşluk':'–'));
+}
+
+function toggle(i){
+  if(S.mode==='oku')return;
+  if(S.mode==='say')stop();
+  S.bits[i]^=1;
+  if(S.mode==='say')S.count=val();
+  if(S.mode==='gorev'){S.solved=false;$('gFb').textContent='';$('gFb').className='fb'}
+  if(S.mode==='kesfet')$('kFb').textContent='';
+  render([i]);
+}
+function setAll(b){const old=S.bits.slice();S.bits=Array(N).fill(b);$('kFb').textContent='';render(changedIdx(old))}
+function shift(dir){
+  const old=val(),oldBits=S.bits.slice();
+  const v=dir>0?(old<<1)&MAX:old>>1;
+  S.bits=toBits(v);
+  const fb=$('kFb');fb.className='fb';
+  if(dir>0)fb.textContent=old*2>MAX?`${old} × 2 = ${old*2}, ama 8 lambaya sığmaz: en soldaki 1 dışarı taştı, ${v} kaldı.`:`Bitler bir sola kaydı: ${old} × 2 = ${v}.`;
+  else fb.textContent=old%2?`Bitler bir sağa kaydı: ${old} ÷ 2 = ${v}, kalan 1 en sağdan düştü.`:`Bitler bir sağa kaydı: ${old} ÷ 2 = ${v}.`;
+  render(changedIdx(oldBits));
+}
+
+function chips(){document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===S.lv[c.dataset.for])))}
+
+function newTarget(){
+  const [a,b]=LV[S.lv.g];let t;do{t=rnd(a,b)}while(t===S.target&&b>a);
+  S.target=t;S.solved=false;S.bits=Array(N).fill(0);
+  $('tgt').textContent=t;$('gFb').textContent='';$('gFb').className='fb';render();
+}
+function checkTarget(){
+  const v=val(),fb=$('gFb');
+  if(S.solved&&v===S.target)return;
+  S.g.all++;
+  if(v===S.target){S.g.ok++;S.solved=true;fb.className='fb ok';fb.textContent=`Doğru! ${parts().join(' + ')} = ${S.target}. İkilik yazılışı ${S.bits.join('')}.`}
+  else{fb.className='fb no';fb.textContent=`Şu an ${v} yanıyor, hedef ${S.target}. ${v>S.target?'Fazla yaktın, bir lambayı söndür.':'Eksik kaldı, bir lamba daha yak.'}`}
+  $('gScore').textContent=`Doğru: ${S.g.ok} / ${S.g.all}`;render();
+}
+function hint(){
+  const fb=$('gFb'),want=toBits(S.target);
+  const i=want.findIndex((b,k)=>b!==S.bits[k]);
+  fb.className='fb';
+  if(i<0){fb.textContent='Lambalar doğru görünüyor, kontrol et.';return}
+  let rest=S.target;for(let k=0;k<i;k++)rest-=want[k]*pv(k);
+  fb.textContent=want[i]?`İpucu: kalan ${rest} içine ${pv(i)} sığar. ${pv(i)} lambasını yak.`:`İpucu: kalan ${rest} içine ${pv(i)} sığmaz. ${pv(i)} lambası sönük olmalı.`;
+}
+
+function newRead(){
+  const [a,b]=LV[S.lv.r];let v;do{v=rnd(a,b)}while(v===val()&&b>a);
+  S.bits=toBits(v);S.answered=false;$('rIn').value='';$('rFb').textContent='';$('rFb').className='fb';render();
+}
+function checkRead(){
+  const raw=$('rIn').value.trim(),fb=$('rFb');
+  if(raw===''){fb.className='fb no';fb.textContent='Önce bir sayı yaz.';return}
+  if(S.answered)return;
+  const g=Number(raw),v=val();S.r.all++;
+  if(g===v){S.r.ok++;S.answered=true;fb.className='fb ok';fb.textContent=parts().length>1?`Doğru! ${S.bits.join('')} = ${parts().join(' + ')} = ${v}.`:`Doğru! ${S.bits.join('')} = ${v}.`}
+  else{fb.className='fb no';fb.textContent=`${g} değil. Yanan lambaların üstündeki değerleri tek tek topla.`}
+  $('rScore').textContent=`Doğru: ${S.r.ok} / ${S.r.all}`;render();
+}
+
+const isPow=n=>n>0&&!(n&(n-1));
+function step(d){
+  const old=S.bits.slice();
+  S.count=(S.count+d+MAX+1)%(MAX+1);S.bits=toBits(S.count);
+  $('sFb').textContent=S.count===MAX?'Sekiz lambanın hepsi yandı: 255. Bir sonraki sayı 256 = 2⁸ için 9. lamba gerekir, bu yüzden sayaç 0’a döner.':(isPow(S.count)?`${S.count} = 2${SUP[Math.log2(S.count)]}: yeni bir lamba yandı, sağındakilerin hepsi söndü.`:'');
+  render(changedIdx(old));
+}
+const delay=()=>[0,1200,800,450,200,70][S.speed];
+function play(){
+  if(timer)return stop();
+  $('sPlay').textContent='Durdur';
+  const tick=()=>{step(1);const pause=S.count===MAX||isPow(S.count);timer=setTimeout(tick,pause?Math.max(900,delay()*3):delay())};
+  timer=setTimeout(tick,150);
+}
+function stop(){clearTimeout(timer);timer=null;$('sPlay').textContent='Saymaya başla'}
+
+function setMode(m){
+  if(!MODES.includes(m))return;
+  stop();S.mode=m;
+  MODES.forEach(x=>$('p-'+x).hidden=x!==m);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.m===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('lead').textContent=LEADS[m];
+  if(m==='gorev')newTarget();
+  else if(m==='oku')newRead();
+  else if(m==='say'){S.count=0;S.bits=Array(N).fill(0);$('sFb').textContent='';render()}
+  else render();
+}
+
+window.claude?.hot?.snapshot?.(()=>({mode:S.mode,bits:S.bits,lv:S.lv,g:S.g,r:S.r,speed:S.speed}));
+function start(d){
+  d=d||{};
+  if(d.lv)S.lv=d.lv;if(d.g)S.g=d.g;if(d.r)S.r=d.r;if(d.speed)S.speed=d.speed;
+  build();chips();$('sSpd').value=S.speed;
+  const h=location.hash.slice(1);setMode(MODES.includes(h)?h:'kesfet');
+  if(Array.isArray(d.bits)&&d.bits.length===N&&S.mode==='kesfet'){S.bits=d.bits;render()}
+  $('gScore').textContent=`Doğru: ${S.g.ok} / ${S.g.all}`;$('rScore').textContent=`Doğru: ${S.r.ok} / ${S.r.all}`;
+}
+
+$('lamps').addEventListener('click',e=>{const b=e.target.closest('.lamp');if(b)toggle(+b.dataset.i)});
+$('allOn').onclick=()=>setAll(1);$('allOff').onclick=()=>setAll(0);
+$('shl').onclick=()=>shift(1);$('shr').onclick=()=>shift(-1);
+$('gCheck').onclick=checkTarget;$('gNew').onclick=newTarget;$('gHint').onclick=hint;
+$('rCheck').onclick=checkRead;$('rNew').onclick=newRead;
+$('rIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkRead()}});
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lv[c.dataset.for]=b.dataset.lv;chips();if(c.dataset.for==='g')newTarget();else newRead()}));
+$('sPlay').onclick=play;$('sNext').onclick=()=>{stop();step(1)};$('sPrev').onclick=()=>{stop();step(-1)};
+$('sZero').onclick=()=>{stop();S.count=0;S.bits=Array(N).fill(0);$('sFb').textContent='';render()};
+$('sSpd').oninput=e=>{S.speed=+e.target.value};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(MODES.includes(h))setMode(h)});
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const k=+e.key;
+  if(k>=1&&k<=N){toggle(k-1);return}
+  if(e.key==='Enter'&&S.mode==='gorev'&&!e.target.closest('button'))checkTarget();
+  if(e.key===' '&&S.mode==='say'&&!e.target.closest('button')){e.preventDefault();play()}
+});
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
